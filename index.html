@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanisri ❤️ 3 Years Together</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg,#3b0000,#8b0000,#ff0000);
+    overflow:hidden;
+    color:white;
+    padding:20px;
+}
+body::before {
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.15) 10%, transparent 10%);
+    background-size:60px 60px;
+    animation:moveBg 30s linear infinite;
+    z-index:0;
+}
+@keyframes moveBg { from{transform:translate(0,0);} to{transform:translate(-300px,-300px);} }
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 35px 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,0,0,0.8);
+    width:100%;
+    max-width:420px;
+    position:relative;
+    z-index:2;
+    border:1px solid rgba(255,215,0,0.4);
+}
+h1 {
+    font-family:'Cinzel', serif;
+    font-size:2rem;
+    margin-bottom:10px;
+    color: gold;
+    text-shadow:0 0 15px gold;
+}
+p {
+    font-size:1rem;
+    margin-bottom:15px;
+    color:#ffe6e6;
+}
+.question { font-size:1.1rem; margin-bottom:20px; }
+.buttons { position:relative; height:110px; }
+button {
+    width:130px;
+    padding:12px;
+    font-size:1rem;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    transition:0.3s ease;
+    position:relative;
+}
+#yesBtn {
+    background:linear-gradient(45deg,gold,orange);
+    color:black;
+    font-weight:bold;
+    box-shadow:0 0 15px gold;
+}
+#yesBtn:active { transform:scale(1.1); }
+#noBtn {
+    background:white;
+    color:red;
+    position:absolute;
+    top:60px;
+    left:50%;
+    transform:translateX(-50%);
+}
+#message {
+    margin-top:20px;
+    font-size:1.2rem;
+    display:none;
+    color:gold;
+    text-shadow:0 0 10px gold;
+}
+/* Ring animation */
+.ring {
+    font-size:40px;
+    position:fixed;
+    animation:popRing 2s ease forwards;
+}
+@keyframes popRing {
+    0% { transform:scale(0); opacity:0; }
+    50% { transform:scale(1.5); opacity:1; }
+    100% { transform:scale(1); opacity:0; top:-50px; }
+}
+/* Rose petals */
+.petal {
+    position:fixed;
+    top:-20px;
+    font-size:18px;
+    animation:fall linear infinite;
+}
+@keyframes fall {
+    0% { transform:translateY(-10vh) rotate(0deg); }
+    100% { transform:translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Vanisri ❤️</h1>
+    <p>Three amazing years together and counting ✨</p>
+    <div class="question">
+        Will you make our 4th Valentine’s extra special and go on a date with me? 💖
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 😍</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="message">
+        You’ve made 3 years unforgettable! 💍✨<br>
+        Let’s make more memories together ❤️
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+/* Move NO button on mobile tap */
+noBtn.addEventListener("click", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES click animation */
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    for (let i = 0; i < 5; i++) {
+        let ring = document.createElement("div");
+        ring.className = "ring";
+        ring.style.left = Math.random() * 100 + "vw";
+        ring.style.top = Math.random() * 80 + "vh";
+        ring.innerHTML = "💍";
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 2000);
+    }
+});
+
+/* Rose petals falling */
+for (let i = 0; i < 25; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (6 + Math.random() * 4) + "s";
+    petal.innerHTML = "🌹";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
